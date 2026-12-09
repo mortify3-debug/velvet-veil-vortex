@@ -542,7 +542,7 @@ const songs = albums.flatMap(album =>
     album: album.title,
     ...(track.duration != null ? { duration: track.duration } : {}),
     ...(track.mtime != null ? { mtime: track.mtime } : {}),
-    ...(track.lyrics ? { hasLyrics: true } : {})
+    ...(track.lyrics ? { lyrics: track.lyrics } : {})
   }))
 );
 
