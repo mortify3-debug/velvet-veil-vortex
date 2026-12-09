@@ -286,7 +286,7 @@ async function probeDuration(filePath) {
 }
 
 /* Newest album first (top of the site list). Prepend new albums here. */
-const albumOrder = ['Гравитация', 'Отражение', 'Рекурсия миров', 'Город света', 'Киберпанк'];
+const albumOrder = ['Головокружение','Гравитация', 'Отражение', 'Рекурсия миров', 'Город света', 'Киберпанк'];
 
 const russianTitles = new Map([
   ['dvorец', 'Дворец'],
