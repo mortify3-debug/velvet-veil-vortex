@@ -598,7 +598,7 @@ body {
 
 .album-card-row {
   display: grid;
-   72px 1fr auto;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
   align-items: center;
   gap: 0;
   cursor: pointer;
@@ -606,13 +606,13 @@ body {
 }
 
 .album-card.is-expanded .album-card-row {
-   96px 1fr auto;
-  min-height: 96px;
+  grid-template-columns: 72px minmax(0, 1fr) auto;
+  min-height: 72px;
   border-bottom: 1px solid rgba(255, 255, 255, 0.06);
 }
 
 .album-card.is-collapsed .album-card-row {
-   48px 1fr auto;
+  grid-template-columns: 48px minmax(0, 1fr) auto;
   min-height: 52px;
 }
 
@@ -651,8 +651,8 @@ body {
 }
 
 .album-card.is-expanded .album-card-cover {
-  width: 96px;
-  height: 96px;
+  width: 72px;
+  height: 72px;
 }
 
 .album-card-cover img {
