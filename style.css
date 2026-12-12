@@ -2347,6 +2347,54 @@ audio { display: none; }
     font-size: 11px;
   }
 
+
+/* ── Mobile portrait: ultra-compact track list ── */
+@media (max-width: 700px) and (orientation: portrait) {
+
+  /* Убираем регулятор громкости из строк песен */
+  .track-vol {
+    display: none !important;
+  }
+
+  /* Уменьшаем боковые отступы панели */
+  .music-panel,
+  .music-stage.album-open .music-panel {
+    padding-left: 5px;
+    padding-right: 5px;
+  }
+
+  /* Список плотнее */
+  .track-list {
+    gap: 4px;
+    width: 100%;
+  }
+
+  /* Компактная строка от PLAY до СКАЧАТЬ */
+  .track {
+    width: 100%;
+    min-width: 0;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    gap: 5px;
+    padding: 3px 5px;
+    border-radius: 7px;
+  }
+
+  .track-play-wrap {
+    gap: 4px;
+    min-width: 0;
+  }
+
+  .track-no {
+    min-width: 18px;
+    font-size: 10px;
+  }
+
+  .track .card-play {
+    width: 29px;
+    height: 29px;
+    font-size: 11px;
+  }
+
   /* Название песни — одна строка */
   .track-info {
     min-width: 0;
