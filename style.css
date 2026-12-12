@@ -2364,17 +2364,14 @@ audio { display: none; }
   }
 
   /* Три колонки: PLAY | НАЗВАНИЕ | ДЕЙСТВИЯ */
-  .track {
-    display: grid;
-    width: 100%;
-    min-width: 0;
-    box-sizing: border-box;
-    grid-template-columns: 68px minmax(0, 1fr) auto;
-    align-items: center;
-    gap: 8px;
-    padding: 3px 4px;
-    border-radius: 7px;
-  }
+.track {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
+  padding: 6px 8px;
+  gap: 8px;
+  min-height: 36px;
+}
 
   .track-play-wrap {
     min-width: 0;
