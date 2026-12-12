@@ -468,8 +468,18 @@ body {
   display: flex;
   flex-direction: column;
   overflow: hidden;
+  position: relative;
 }
 
+/* Применяем только к фону второй страницы */
+.cover-music .cover-bg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 28%;
+}
 .cover-bg-music { object-position: center 28%; }
 
 .cover-shade-music {
