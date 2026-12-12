@@ -2206,7 +2206,7 @@ audio { display: none; }
 @media (max-width: 700px) {
   /* Keep the album track list centered and about half the previous width. */
   .album-card-tracks {
-    width: 50%;
+    width: 100%;
     margin-inline: auto;
     box-sizing: border-box;
   }
