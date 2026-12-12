@@ -793,7 +793,7 @@ body {
   padding: 12px 16px 20px;
 }
 
--panel {
+.track-panel {
   animation: fadeInTracks 0.25s ease;
 }
 
@@ -815,9 +815,9 @@ body {
   letter-spacing: 0.12em;
 }
 
--list { display: grid; gap: 6px; }
+.track-list { display: grid; gap: 6px; }
 
- {
+.track {
   display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
@@ -2457,10 +2457,13 @@ width: 22px;
   flex-shrink: 0;
   }
 }
+
 .track {
+  display: grid;
   width: 100%;
   box-sizing: border-box;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
 }
 
 .track-list,
