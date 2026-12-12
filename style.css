@@ -793,7 +793,7 @@ body {
   padding: 12px 16px 20px;
 }
 
-.track-panel {
+-panel {
   animation: fadeInTracks 0.25s ease;
 }
 
@@ -815,9 +815,9 @@ body {
   letter-spacing: 0.12em;
 }
 
-.track-list { display: grid; gap: 6px; }
+-list { display: grid; gap: 6px; }
 
-.track {
+ {
   display: grid;
    auto 1fr auto;
   align-items: center;
@@ -1426,12 +1426,12 @@ audio { display: none; }
     flex-direction: row;
   }
 
-  .track {
-     auto 1fr auto;
-    padding: 6px 8px;
-    gap: 8px;
-    min-height: 36px;
-  }
+.track {
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  padding: 6px 8px;
+  gap: 8px;
+  min-height: 36px;
+}
 
   .card-play {
     width: 32px;
