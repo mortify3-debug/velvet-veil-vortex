@@ -2036,6 +2036,14 @@ audio { display: none; }
   border-color: #ff2d91;
   color: #fff;
 }
+/* Empty slot keeps duration from shifting into the T button position */
+.lyrics-slot {
+  width: 26px;
+  height: 26px;
+  flex-shrink: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
 .track-actions {
   display: flex;
   align-items: center;
@@ -2369,9 +2377,9 @@ audio { display: none; }
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    grid-template-columns: 65px minmax(0, 1fr) auto;
+    grid-template-columns: 64px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 13px;
+    gap: 5px;
     padding: 3px 4px;
     border-radius: 7px;
   }
@@ -2380,7 +2388,7 @@ audio { display: none; }
     min-width: 0;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
   }
 
   .track .card-play {
@@ -2391,7 +2399,7 @@ audio { display: none; }
   }
 
   .track-no {
-    min-width: 26px;
+    min-width: 24px;
     font-size: 10px;
   }
 
@@ -2430,7 +2438,7 @@ audio { display: none; }
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 6px;
+    gap: 3px;
     flex-shrink: 0;
   }
 
@@ -2440,19 +2448,15 @@ audio { display: none; }
     flex-shrink: 0;
   }
 
+  .lyrics-slot {
+    width: 22px;
+    height: 22px;
+  }
+
   .download-card {
-  width: 22px;
-  height: 22px;
-  padding: 0;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  box-sizing: border-box;
-  border-radius: 5px;          /* как у .lyrics-btn */
-  font-size: 11px;
-  font-weight: 800;
-  line-height: 1;
-  white-space: nowrap;
-  flex-shrink: 0;
+    padding: 4px 5px;
+    font-size: 10px;
+    white-space: nowrap;
+    flex-shrink: 0;
   }
 }
