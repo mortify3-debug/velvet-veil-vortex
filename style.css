@@ -933,6 +933,7 @@ body {
 
 .track-actions {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
   flex-shrink: 0;
@@ -1443,7 +1444,7 @@ audio { display: none; }
   }
 
   .track-vol {
-    min-width: 80px;
+    display: none !important;
   }
 
   .track-vol .vol-bar {
@@ -2041,8 +2042,10 @@ audio { display: none; }
 }
 .track-actions {
   display: flex;
+  flex-wrap: nowrap;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 @media (max-width: 900px) {
   .music-body {
