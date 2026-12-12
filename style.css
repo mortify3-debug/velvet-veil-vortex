@@ -2457,3 +2457,16 @@ width: 22px;
   flex-shrink: 0;
   }
 }
+.track {
+  width: 100%;
+  box-sizing: border-box;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+}
+
+.track-list,
+.album-card-tracks {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+}
