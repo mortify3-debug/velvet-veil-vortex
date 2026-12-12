@@ -2036,14 +2036,6 @@ audio { display: none; }
   border-color: #ff2d91;
   color: #fff;
 }
-/* Empty slot keeps duration from shifting into the T button position */
-.lyrics-slot {
-  width: 26px;
-  height: 26px;
-  flex-shrink: 0;
-  visibility: hidden;
-  pointer-events: none;
-}
 .track-actions {
   display: flex;
   align-items: center;
@@ -2446,11 +2438,6 @@ audio { display: none; }
     width: 22px;
     height: 22px;
     flex-shrink: 0;
-  }
-
-  .lyrics-slot {
-    width: 22px;
-    height: 22px;
   }
 
   .download-card {
