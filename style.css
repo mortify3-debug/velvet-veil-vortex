@@ -815,17 +815,18 @@ body {
   letter-spacing: 0.12em;
 }
 
-.track-list { display: grid; gap: 10px; }
+.track-list { display: grid; gap: 6px; }
 
 .track {
   display: grid;
   grid-template-columns: auto 1fr auto;
   align-items: center;
-  gap: 14px;
-  padding: 14px 16px;
+  gap: 12px;
+  padding: 6px 12px;
+  min-height: 40px;
   background: rgba(0, 0, 0, 0.20);
   border: 1px solid transparent;
-  border-radius: 12px;
+  border-radius: 10px;
   cursor: pointer;
   transition: border-color 0.2s, background 0.2s, box-shadow 0.2s, opacity 0.15s, transform 0.15s;
   -webkit-tap-highlight-color: transparent;
@@ -894,43 +895,58 @@ body {
 .track-play-wrap {
   display: flex;
   align-items: center;
-  gap: 8px;
+  gap: 6px;
 }
 
 .track-no {
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 800;
   color: var(--muted);
   text-align: center;
-  min-width: 28px;
+  min-width: 22px;
+}
+
+.track-info {
+  min-width: 0;
+  overflow: hidden;
 }
 
 .track-info h3 {
-  margin: 0 0 4px;
-  font-size: 18px;
+  margin: 0;
+  font-size: 16px;
   font-weight: 800;
+  line-height: 1.2;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
 }
 
 .track-duration {
-  font-size: 13px;
+  font-size: 12px;
+  font-variant-numeric: tabular-nums;
   color: var(--muted);
+  white-space: nowrap;
+  flex-shrink: 0;
+  min-width: 2.6em;
+  text-align: right;
 }
 
 .track-actions {
   display: flex;
   align-items: center;
   gap: 8px;
+  flex-shrink: 0;
 }
 
 .card-play {
   background: var(--pink);
   color: #fff;
   border: none;
-  width: 46px;
-  height: 46px;
+  width: 32px;
+  height: 32px;
   padding: 0;
   font-weight: 800;
-  font-size: 15px;
+  font-size: 12px;
   letter-spacing: 0;
   border-radius: 50%;
   cursor: pointer;
@@ -1412,15 +1428,15 @@ audio { display: none; }
 
   .track {
     grid-template-columns: auto 1fr auto;
-    padding: 12px 10px;
-    gap: 12px;
+    padding: 6px 8px;
+    gap: 8px;
+    min-height: 36px;
   }
 
-  /* ~30% larger play controls on mobile */
   .card-play {
-    width: 46px;
-    height: 46px;
-    font-size: 15px;
+    width: 32px;
+    height: 32px;
+    font-size: 12px;
   }
 
   .track-vol {
@@ -1433,7 +1449,15 @@ audio { display: none; }
   }
 
   .track-info h3 {
-    font-size: 15px;
+    font-size: 14px;
+    margin: 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .track-duration {
+    font-size: 11px;
   }
 
   .album-card-play {
@@ -2204,7 +2228,7 @@ audio { display: none; }
 
 /* Mobile-only layout adjustments: compact album tracks and bottom player */
 @media (max-width: 700px) {
-  /* Keep the album track list centered and about half the previous width. */
+  /* Full-width track list inside album card */
   .album-card-tracks {
     width: 100%;
     margin-inline: auto;

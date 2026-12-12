@@ -583,9 +583,9 @@ function renderTracksInto(container) {
       </div>
       <div class="track-info">
         <h3>${esc(t.title)}</h3>
-        <span class="track-duration" data-duration="${i}">—:—</span>
       </div>
       <div class="track-actions">
+        <span class="track-duration" data-duration="${i}">—:—</span>
         ${t.lyrics ? `<button type="button" class="lyrics-btn" data-lyrics-index="${i}" aria-label="Текст песни" title="Текст">T</button>` : ''}
         <div class="track-vol" data-vol-row="${i}">
           <button type="button" class="vol-icon track-mute" aria-label="Без звука" title="Mute">🔊</button>
