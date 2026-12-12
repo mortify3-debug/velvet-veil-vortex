@@ -2483,3 +2483,8 @@ width: 22px;
   max-width: none;
   box-sizing: border-box;
 }
+
+.cover-music {
+  min-height: 100%; 
+  height: 100%;
+}
