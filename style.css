@@ -2503,3 +2503,7 @@ width: 22px;
   object-position: center 28% !important;
   z-index: 0 !important;
 }
+.cover-bg { outline: 4px solid red !important; }
+.album-card { outline: 4px solid lime !important; }
+.album-card-cover { outline: 4px solid blue !important; }
+.album-card-row { outline: 4px solid yellow !important; }
