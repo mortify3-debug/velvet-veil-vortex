@@ -570,7 +570,7 @@ body {
 /* Albums — accordion list */
 .album-grid {
   display: grid;
-   1fr;
+  grid-template-columns: 1fr;
   gap: 12px;
 }
 
@@ -819,7 +819,7 @@ body {
 
  {
   display: grid;
-   auto 1fr auto;
+  grid-template-columns: auto minmax(0, 1fr) auto;
   align-items: center;
   gap: 12px;
   padding: 6px 12px;
@@ -1413,7 +1413,7 @@ audio { display: none; }
   }
 
   .album-card.is-collapsed .album-card-row {
-     44px 1fr auto;
+    grid-template-columns: 44px 1fr auto;
     min-height: 48px;
   }
 
