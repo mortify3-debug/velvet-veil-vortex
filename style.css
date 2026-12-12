@@ -1427,11 +1427,14 @@ audio { display: none; }
   }
 
 .track {
+  display: grid;
   grid-template-columns: auto minmax(0, 1fr) auto;
+  align-items: center;
   padding: 6px 8px;
   gap: 8px;
   min-height: 36px;
 }
+
 
   .card-play {
     width: 32px;
@@ -2352,16 +2355,13 @@ audio { display: none; }
   }
 
   .track-panel,
-  .track-list {
-    width: 100%;
-    max-width: none;
-    box-sizing: border-box;
-  }
-
-  .track-list {
-    display: grid;
-    gap: 4px;
-  }
+.track-list {
+  display: grid;
+  width: 100%;
+  max-width: none;
+  box-sizing: border-box;
+  gap: 4px;
+}
 
   /* Три колонки: PLAY | НАЗВАНИЕ | ДЕЙСТВИЯ */
 .track {
