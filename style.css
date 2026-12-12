@@ -2369,9 +2369,9 @@ audio { display: none; }
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    grid-template-columns: 60px minmax(0, 1fr) auto;
+    grid-template-columns: 70px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 12px;
+    gap: 5px;
     padding: 3px 4px;
     border-radius: 7px;
   }
