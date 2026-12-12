@@ -2396,7 +2396,6 @@ audio { display: none; }
   .track-info {
     display: block;
     min-width: 0;
-    width: 100%;
     overflow: hidden;
     padding-left: 8px;
     box-sizing: border-box;
