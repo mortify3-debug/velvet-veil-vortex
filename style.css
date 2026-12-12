@@ -2369,9 +2369,9 @@ audio { display: none; }
     width: 100%;
     min-width: 0;
     box-sizing: border-box;
-    grid-template-columns: 64px minmax(0, 1fr) auto;
+    grid-template-columns: 60px minmax(0, 1fr) auto;
     align-items: center;
-    gap: 5px;
+    gap: 12px;
     padding: 3px 4px;
     border-radius: 7px;
   }
@@ -2380,7 +2380,7 @@ audio { display: none; }
     min-width: 0;
     display: flex;
     align-items: center;
-    gap: 3px;
+    gap: 4px;
   }
 
   .track .card-play {
@@ -2391,8 +2391,8 @@ audio { display: none; }
   }
 
   .track-no {
-    min-width: 24px;
-    font-size: 10px;
+    min-width: 28px;
+    font-size: 12px;
   }
 
   /* Названию отдаём всё свободное пространство */
@@ -2430,7 +2430,7 @@ audio { display: none; }
     display: flex;
     align-items: center;
     justify-content: flex-end;
-    gap: 3px;
+    gap: 6px;
     flex-shrink: 0;
   }
 
@@ -2441,9 +2441,18 @@ audio { display: none; }
   }
 
   .download-card {
-    padding: 4px 5px;
-    font-size: 10px;
-    white-space: nowrap;
-    flex-shrink: 0;
+width: 22px;
+  height: 22px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  box-sizing: border-box;
+  border-radius: 5px;          /* как у .lyrics-btn */
+  font-size: 11px;
+  font-weight: 800;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
   }
 }
