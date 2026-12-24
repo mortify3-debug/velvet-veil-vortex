@@ -75,7 +75,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
 
-          git add albums.json songs.json
+          git add albums.json songs.json track-dates.json
 
           if git diff --staged --quiet; then
             echo "Catalog JSON unchanged — nothing to commit."
