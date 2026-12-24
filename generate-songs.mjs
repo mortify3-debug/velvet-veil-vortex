@@ -15,7 +15,7 @@ import { execFile } from 'node:child_process';
 import { promisify } from 'node:util';
 
 const execFileAsync = promisify(execFile);
-
+const trackDatesFile = './track-dates.json';
 const musicDir = './music';
 const coversDir = './assets/covers';
 const albumsFile = './albums.json';
@@ -354,7 +354,20 @@ try {
 } catch {
   previousAlbums = [];
 }
+// Сохраняем индивидуальную дату добавления каждого трека.
+let trackDates = {};
+try {
+  trackDates = JSON.parse(await readFile(trackDatesFile, 'utf8'));
+  if (!trackDates || typeof trackDates !== 'object' || Array.isArray(trackDates)) {
+    trackDates = {};
+  }
+} catch {
+  trackDates = {};
+}
 
+const firstTrackDatesRun = Object.keys(trackDates).length === 0;
+const seedBase = Date.now() - 100000;
+let seedIndex = 0;
 const previousByFolder = new Map(
   previousAlbums
     .filter(a => a && typeof a.folder === 'string')
@@ -492,26 +505,20 @@ for (const dir of albumDirs) {
     const fullPath = join(musicDir, folder, file.relativePath);
     const duration = await probeDuration(fullPath);
     const lyrics = /\.mp3$/i.test(fullPath) ? await extractId3Lyrics(fullPath) : null;
-    // Prefer git commit time (real "uploaded to repo") over filesystem mtime (often identical in CI)
-    let mtime = null;
-    try {
-      const { stdout } = await execFileAsync(
-        'git',
-        ['log', '-1', '--format=%ct', '--', fullPath],
-        { timeout: 10000 }
-      );
-      const sec = parseInt(String(stdout).trim(), 10);
-      if (Number.isFinite(sec) && sec > 0) mtime = sec * 1000;
-    } catch (_) {}
-    if (mtime == null) {
-      try {
-        const st = await stat(fullPath);
-        mtime = st.mtimeMs;
-      } catch (_) {}
-    }
+// Индивидуальная дата добавления трека из постоянного реестра.
+const trackSrc = `./music/${encodePath(...pathParts)}`;
+let mtime = trackDates[trackSrc];
+
+if (!Number.isFinite(mtime)) {
+  mtime = firstTrackDatesRun
+    ? seedBase + seedIndex++
+    : Date.now();
+
+  trackDates[trackSrc] = mtime;
+}
     const track = {
       title: makeTitle(file.name),
-      src: `./music/${encodePath(...pathParts)}`
+      src: trackSrc
     };
     if (duration != null) track.duration = duration;
     if (mtime != null) track.mtime = mtime;
@@ -533,7 +540,19 @@ for (const dir of albumDirs) {
     tracks
   });
 }
+// При первой инициализации считаем «Я помню тот вечер» последним треком.
+if (firstTrackDatesRun) {
+  const newestAlbum = albums.find(a => a.title === 'Головокружение');
+  const newestTrack = newestAlbum?.tracks.find(
+    t => t.title === 'Я помню тот вечер'
+  );
 
+  if (newestTrack) {
+    const newestTime = Date.now();
+    trackDates[newestTrack.src] = newestTime;
+    newestTrack.mtime = newestTime;
+  }
+}
 const songs = albums.flatMap(album =>
   album.tracks.map(track => ({
     title: track.title,
@@ -548,7 +567,11 @@ const songs = albums.flatMap(album =>
 
 await writeFile(albumsFile, JSON.stringify(albums, null, 2) + '\n', 'utf8');
 await writeFile(songsFile, JSON.stringify(songs, null, 2) + '\n', 'utf8');
-
+await writeFile(
+  trackDatesFile,
+  JSON.stringify(trackDates, null, 2) + '\n',
+  'utf8'
+);
 console.log(`albums.json: ${albums.length} album(s)`);
 console.log(`songs.json: ${songs.length} track(s)`);
 for (const album of albums) {
