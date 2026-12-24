@@ -1408,7 +1408,7 @@ function getNewestTrackInfo() {
     for (let ti = 0; ti < list.length; ti++) {
       const t = list[ti];
       const mt = typeof t.mtime === 'number' ? t.mtime : -1;
-      if (!best || mt > best.mtime) {
+      if (!best || mt >= best.mtime) {
         best = {
           albumIndex: ai,
           trackIndex: ti,
